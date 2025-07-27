@@ -2,7 +2,7 @@
 
 ## Overview
 
-The Room Mood Analyzer is a React-based web application that uses your device's camera to analyze spaces and provide insights about how they affect your mental state and productivity. The app captures a moment from your camera and examines visual elements like colors, lighting, and complexity to generate mood analysis scores and recommendations.
+The Room Mood Analyzer is a React-based web application that uses uploaded images to analyze spaces and provide insights about how they affect your mental state and productivity. The app accepts image uploads and examines visual elements like colors, lighting, and complexity to generate mood analysis scores and recommendations.
 
 ## User Preferences
 
@@ -46,13 +46,13 @@ The application currently uses in-memory storage but is configured for PostgreSQ
 
 The core functionality revolves around client-side image analysis:
 
-- **ImageAnalyzer**: Processes video frames to extract visual data (color temperature, brightness, visual complexity, dominant colors)
+- **ImageAnalyzer**: Processes uploaded images to extract visual data (color temperature, brightness, visual complexity, dominant colors)
 - **MoodAnalyzer**: Converts visual data into psychological insights and mood scores
-- **Camera Integration**: Uses WebRTC MediaDevices API for camera access
+- **Image Upload**: Uses HTML5 File API for image file handling and processing
 
 ### UI Components
 
-- **CameraCapture**: Handles camera permissions and video stream management
+- **ImageUpload**: Handles file selection and image upload for room analysis
 - **AnalysisResults**: Displays mood scores, psychological factors, and recommendations
 - **LoadingState**: Provides feedback during analysis processing
 
@@ -66,12 +66,12 @@ The app generates four key mood scores:
 
 ## Data Flow
 
-1. **Camera Activation**: User grants camera permission and video stream starts
-2. **Image Capture**: Current video frame is captured to HTML5 Canvas
+1. **Image Upload**: User selects and uploads an image file from their device
+2. **Image Processing**: Uploaded image is loaded into HTML5 Canvas for analysis
 3. **Visual Analysis**: ImageAnalyzer processes pixel data to extract visual properties
 4. **Mood Analysis**: MoodAnalyzer applies psychological algorithms to generate insights
 5. **Results Display**: Scores, descriptions, and recommendations are presented to user
-6. **New Analysis**: User can reset and analyze different spaces
+6. **New Analysis**: User can upload and analyze different room images
 
 ## External Dependencies
 
@@ -95,7 +95,7 @@ The app generates four key mood scores:
 
 All image analysis is performed client-side using:
 - **Canvas API**: For image data extraction and processing
-- **WebRTC**: For camera access via getUserMedia
+- **File API**: For handling image uploads and file processing
 - **Color Analysis**: Custom algorithms for color temperature and complexity calculation
 
 ## Deployment Strategy
@@ -117,8 +117,8 @@ All image analysis is performed client-side using:
 
 1. **Client-Side Analysis**: All image processing happens locally for privacy and performance
 2. **No External APIs**: Self-contained analysis algorithms based on environmental psychology research
-3. **Responsive Design**: Mobile-first approach with camera access optimized for mobile devices
+3. **Responsive Design**: Mobile-first approach with image upload optimized for all devices
 4. **Type Safety**: Full TypeScript coverage with shared schemas between client and server
 5. **Component Architecture**: Modular, reusable components with clear separation of concerns
 
-The application prioritizes user privacy by performing all analysis locally, requires no internet connection for core functionality, and provides immediate results without data transmission.
+The application prioritizes user privacy by performing all analysis locally, requires no internet connection for core functionality, and provides immediate results without data transmission. Users can upload images from their device gallery or take new photos for analysis.

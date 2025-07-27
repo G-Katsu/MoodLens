@@ -9,13 +9,13 @@ export class ImageAnalyzer {
     this.ctx = this.canvas.getContext('2d')!;
   }
 
-  async analyzeImage(videoElement: HTMLVideoElement): Promise<ImageData> {
-    // Set canvas size to match video
-    this.canvas.width = videoElement.videoWidth;
-    this.canvas.height = videoElement.videoHeight;
+  async analyzeImage(imageElement: HTMLImageElement): Promise<ImageData> {
+    // Set canvas size to match image
+    this.canvas.width = imageElement.naturalWidth || imageElement.width;
+    this.canvas.height = imageElement.naturalHeight || imageElement.height;
 
-    // Draw current video frame to canvas
-    this.ctx.drawImage(videoElement, 0, 0);
+    // Draw image to canvas
+    this.ctx.drawImage(imageElement, 0, 0);
 
     // Get image data
     const imageData = this.ctx.getImageData(0, 0, this.canvas.width, this.canvas.height);

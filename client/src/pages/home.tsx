@@ -1,6 +1,6 @@
 import { useState, useCallback } from 'react';
 import { Eye, Lock } from 'lucide-react';
-import CameraCapture from '@/components/camera-capture';
+import ImageUpload from '@/components/image-upload';
 import LoadingState from '@/components/loading-state';
 import AnalysisResults from '@/components/analysis-results';
 import { ImageAnalyzer } from '@/lib/image-analysis';
@@ -16,7 +16,7 @@ export default function Home() {
   const imageAnalyzer = new ImageAnalyzer();
   const moodAnalyzer = new MoodAnalyzer();
 
-  const handleCapture = useCallback(async (videoElement: HTMLVideoElement) => {
+  const handleImageSelect = useCallback(async (imageElement: HTMLImageElement) => {
     setState('analyzing');
     
     try {
@@ -24,7 +24,7 @@ export default function Home() {
       await new Promise(resolve => setTimeout(resolve, 1000));
       
       // Analyze the image
-      const imageData = await imageAnalyzer.analyzeImage(videoElement);
+      const imageData = await imageAnalyzer.analyzeImage(imageElement);
       const result = moodAnalyzer.analyze(imageData);
       
       setAnalysisResult(result);
@@ -61,8 +61,8 @@ export default function Home() {
 
       <main className="max-w-4xl mx-auto px-4 py-6">
         {state === 'capture' && (
-          <CameraCapture 
-            onCapture={handleCapture} 
+          <ImageUpload 
+            onImageSelect={handleImageSelect} 
             isAnalyzing={false}
           />
         )}
