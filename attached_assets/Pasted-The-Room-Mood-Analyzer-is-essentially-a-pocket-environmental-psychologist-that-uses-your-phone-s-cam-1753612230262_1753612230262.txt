@@ -1,0 +1,20 @@
+The Room Mood Analyzer is essentially a pocket environmental psychologist that uses your phone's camera to instantly evaluate how any space affects your mental state and productivity.
+How It Works:
+You point your camera at any room or area, hit "Analyze Space," and the app captures that moment to examine the visual elements. It analyzes the colors, lighting brightness, and visual complexity by sampling pixel data from what your camera sees. Within seconds, you get a comprehensive psychological profile of that space.
+What You Get:
+The app gives you four key scores (0-100%) showing how the space rates for:
+
+Energy - How stimulating and energizing the environment is
+Focus - How conducive it is to concentrated, detailed work
+Creativity - How inspiring it is for brainstorming and artistic thinking
+Relaxation - How calming and restful the space feels
+
+The Analysis:
+Beyond just scores, it explains why - telling you things like "Bright lighting boosts alertness and energy" or "High visual complexity stimulates creative thinking." It identifies whether the space has warm or cool color tones, how the lighting affects your circadian rhythm, and whether the visual complexity helps or hinders different types of mental work.
+Practical Suggestions:
+Most importantly, it gives you actionable advice. It might tell you "Ideal for detailed work and studying" or "Add task lighting for focused work" or "Perfect for brainstorming sessions." The suggestions are specific to what it actually detected in your space.
+The Technical Magic:
+The entire analysis happens locally on your device - no internet needed, nothing stored anywhere. It's using real environmental psychology research about how humans respond to different visual environments, but automated through algorithms that examine color temperature, brightness levels, and visual complexity patterns.
+Real-World Use:
+You could use it to find the best spot in a coffee shop for work, optimize your home office setup, evaluate hotel rooms, or understand why you feel more creative in certain spaces. It's like having an interior design consultant who specializes in the psychology of spaces, available instantly wherever you are.
+The whole thing is self-contained - no updates needed, no database, no accounts. Just pure algorithmic analysis of your visual environment.
