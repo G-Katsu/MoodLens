@@ -125,12 +125,13 @@ The application prioritizes user privacy by performing all analysis locally, req
 
 ## Recent Changes (January 2025)
 
-### Professional Psychology Alignment
-- **Updated Analysis Algorithms**: All mood calculation algorithms now align with published environmental psychology research
-- **Research-Based Scoring**: 
-  - Energy calculations based on circadian stimulus research (optimal 500+ lux, 5000-6500K CCT)
-  - Focus algorithms use cognitive load theory (optimal 3000K + 750 lux for lowest mental workload)
-  - Creativity scoring incorporates divergent thinking research (moderate visual complexity 40-70% optimal)
-  - Relaxation measures based on stress physiology (warm CCT <3000K, dim lighting optimal)
-- **Professional Terminology**: Updated descriptions to use proper psychological and photometric terminology (CCT, luminance, cognitive load, circadian regulation)
-- **Evidence-Based Recommendations**: All suggestions now reference specific research findings and optimal ranges from environmental psychology studies
+### Entertainment-Focused Language Update
+- **Simplified Language**: Removed technical jargon (CCT, lux, luminance) and replaced with everyday language
+- **User-Friendly Descriptions**: 
+  - Energy: "Bright, cool lighting makes this space feel energizing" instead of technical terminology
+  - Focus: "Great lighting and clean space make it easy to concentrate" instead of cognitive load theory
+  - Creativity: "Lots of visual interest and warm lighting create an inspiring atmosphere" instead of divergent thinking research
+  - Relaxation: "Perfect chill vibes with soft, warm lighting" instead of stress physiology terms
+- **Entertainment Disclaimers**: Added "For Entertainment Only" messaging throughout the app
+- **Casual Recommendations**: Simplified suggestions like "Add More Light" and "Declutter Your Space"
+- **Fun Factor Names**: Changed psychological factors to casual terms like "Sleep Rhythm", "Wake Up Vibes", "Brain Overload", "Chill Mode"

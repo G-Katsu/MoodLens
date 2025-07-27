@@ -236,41 +236,41 @@ export class MoodAnalyzer {
 
   private getEnergyDescription(energy: number, imageData: ImageData): string {
     if (energy >= 75) {
-      return `Optimal circadian stimulation and luminance levels promote alertness and physiological arousal.`;
+      return `Bright, cool lighting makes this space feel energizing and helps you stay alert.`;
     } else if (energy >= 50) {
-      return `Moderate illuminance supports daytime cognitive performance with balanced circadian response.`;
+      return `The lighting gives off a moderate energy vibe that's good for staying active.`;
     } else {
-      return `Sub-optimal lighting conditions may reduce circadian activation and cortisol production.`;
+      return `The dim or warm lighting creates a low-energy, cozy atmosphere.`;
     }
   }
 
   private getFocusDescription(focus: number, imageData: ImageData): string {
     if (focus >= 75) {
-      return `Optimal conditions for sustained attention with minimal cognitive load and appropriate luminance.`;
+      return `Great lighting and clean space make it easy to concentrate and stay focused.`;
     } else if (focus >= 50) {
-      return `Moderate cognitive environment, though ${imageData.visualComplexity > 50 ? 'visual complexity may increase mental workload' : 'illuminance parameters could be optimized'}.`;
+      return `Decent focus vibes, though ${imageData.visualComplexity > 50 ? 'there might be a bit too much visual stuff going on' : 'the lighting could be better for focus'}.`;
     } else {
-      return `High cognitive load environment due to ${imageData.visualComplexity > 70 ? 'excessive visual complexity overwhelming attentional resources' : 'suboptimal photometric conditions'}.`;
+      return `Might be hard to focus here because ${imageData.visualComplexity > 70 ? 'there\'s a lot of visual distractions' : 'the lighting isn\'t great for concentration'}.`;
     }
   }
 
   private getCreativityDescription(creativity: number, imageData: ImageData): string {
     if (creativity >= 75) {
-      return `Optimal visual complexity and warm illumination promote divergent thinking and enhanced ideational fluency.`;
+      return `Lots of visual interest and warm lighting create an inspiring atmosphere for creative thinking.`;
     } else if (creativity >= 50) {
-      return `Moderate environmental stimulation supports creative cognition with ${imageData.visualComplexity > 40 ? 'adequate perceptual variety' : 'potential for enhanced visual richness'}.`;
+      return `The space has some creative vibes with ${imageData.visualComplexity > 40 ? 'enough visual variety to spark ideas' : 'room for more inspiring elements'}.`;
     } else {
-      return `Reduced creative potential due to insufficient environmental complexity and limited chromatic diversity.`;
+      return `This space might feel a bit bland for creative work - could use more visual interest or colors.`;
     }
   }
 
   private getRelaxationDescription(relaxation: number, imageData: ImageData): string {
     if (relaxation >= 75) {
-      return `Optimal restorative environment with appropriate illuminance and warm photometry for stress reduction.`;
+      return `Perfect chill vibes with soft, warm lighting that makes you want to unwind.`;
     } else if (relaxation >= 50) {
-      return `Moderately restorative space with potential for enhanced relaxation through photometric optimization.`;
+      return `Pretty relaxing space, though the lighting could be softer for maximum coziness.`;
     } else {
-      return `${imageData.brightness > 200 ? 'Excessive luminance levels' : 'High perceptual complexity'} may increase physiological arousal and cortisol response.`;
+      return `${imageData.brightness > 200 ? 'The bright lighting' : 'All the visual activity'} might make it hard to fully relax here.`;
     }
   }
 
@@ -307,66 +307,66 @@ export class MoodAnalyzer {
   private getPsychologicalFactors(imageData: ImageData): Array<{type: string, description: string, color: string}> {
     const factors = [];
 
-    // Circadian regulation based on research
+    // Sleep and wake cycle effects
     if (imageData.colorTemperature < 3000) {
       factors.push({
-        type: 'Circadian Regulation',
-        description: 'Warm CCT (correlated color temperature) reduces melatonin suppression and supports evening relaxation.',
+        type: 'Sleep Rhythm',
+        description: 'Warm, cozy lighting helps your body prepare for rest and wind down.',
         color: 'blue'
       });
     } else if (imageData.colorTemperature >= 5000) {
       factors.push({
-        type: 'Circadian Regulation',
-        description: 'Cool CCT enhances circadian stimulus and cortisol production for daytime alertness.',
+        type: 'Wake Up Vibes',
+        description: 'Cool, bright lighting helps you feel more alert and awake.',
         color: 'blue'
       });
     } else {
       factors.push({
-        type: 'Circadian Regulation',
-        description: 'Neutral CCT provides balanced circadian response without excessive melatonin suppression.',
+        type: 'Balanced Energy',
+        description: 'The lighting gives you a nice balance - not too sleepy, not too wired.',
         color: 'blue'
       });
     }
 
-    // Cognitive load theory application
+    // Mental effort and distractions
     if (imageData.visualComplexity > 70) {
       factors.push({
-        type: 'Attentional Demand',
-        description: 'High perceptual complexity increases extraneous cognitive load and may impair working memory performance.',
+        type: 'Brain Overload',
+        description: 'Lots of visual stuff competing for your attention - might be overwhelming.',
         color: 'purple'
       });
     } else if (imageData.visualComplexity > 40) {
       factors.push({
-        type: 'Attentional Demand',
-        description: 'Moderate visual complexity provides optimal germane cognitive load for engagement without overload.',
+        type: 'Just Right',
+        description: 'Good amount of visual interest to keep your brain engaged without overdoing it.',
         color: 'purple'
       });
     } else {
       factors.push({
-        type: 'Attentional Demand',
-        description: 'Low perceptual complexity minimizes intrinsic cognitive load and supports sustained attention.',
+        type: 'Clean & Simple',
+        description: 'Minimal distractions help you stay focused on what matters.',
         color: 'purple'
       });
     }
 
-    // Affective response and stress physiology
+    // Stress and comfort levels
     const brightnessRatio = imageData.brightness / 255;
     if (brightnessRatio > 0.8) {
       factors.push({
-        type: 'Stress Response',
-        description: 'High illuminance may trigger physiological arousal and increase cortisol levels in stress-sensitive individuals.',
+        type: 'Stress Level',
+        description: 'Very bright lighting might feel a bit intense or stressful for some people.',
         color: 'green'
       });
     } else if (imageData.colorTemperature < 3500 && brightnessRatio < 0.4) {
       factors.push({
-        type: 'Stress Response',
-        description: 'Warm, dim lighting activates parasympathetic nervous system and promotes stress recovery.',
+        type: 'Chill Mode',
+        description: 'Soft, warm lighting creates a calm atmosphere that helps you unwind.',
         color: 'green'
       });
     } else {
       factors.push({
-        type: 'Stress Response',
-        description: 'Balanced photometric conditions support homeostatic regulation and emotional stability.',
+        type: 'Comfortable',
+        description: 'The lighting feels balanced and comfortable - not too harsh, not too dim.',
         color: 'green'
       });
     }
@@ -378,72 +378,72 @@ export class MoodAnalyzer {
     const recommendations = [];
     const brightnessRatio = imageData.brightness / 255;
 
-    // Research-based illuminance recommendations
+    // Brightness suggestions
     if (brightnessRatio < 0.4) {
       recommendations.push({
-        title: 'Increase Illuminance to 750 Lux',
-        description: 'Research shows 750 lux with 3000K CCT provides lowest mental workload and optimal cognitive performance.',
+        title: 'Add More Light',
+        description: 'The space feels a bit dim. Try adding a desk lamp or brighter bulbs for better focus.',
         type: 'improvement' as const
       });
     } else if (brightnessRatio > 0.9) {
       recommendations.push({
-        title: 'Reduce Glare and Excessive Luminance',
-        description: 'High illuminance (>1000 lux) may increase physiological stress and cortisol response.',
+        title: 'Tone Down the Brightness',
+        description: 'Very bright lighting might be too intense and could cause eye strain.',
         type: 'warning' as const
       });
     }
 
-    // Color temperature optimization
+    // Color temperature suggestions
     if (imageData.colorTemperature < 2500) {
       recommendations.push({
-        title: 'Optimize CCT for Circadian Health',
-        description: 'Very warm lighting (<2500K) may suppress daytime cortisol and reduce cognitive alertness.',
+        title: 'Consider Cooler Light for Daytime',
+        description: 'Very warm lighting is great for evening but might make you sleepy during work hours.',
         type: 'info' as const
       });
     } else if (imageData.colorTemperature > 6500) {
       recommendations.push({
-        title: 'Moderate Cool Light Exposure',
-        description: 'Excessive blue light (>6500K) may increase stress response and emotional arousal.',
+        title: 'Soften the Cool Light',
+        description: 'Very blue-white light can feel harsh and might be stressful over long periods.',
         type: 'warning' as const
       });
     }
 
-    // Cognitive load management
+    // Visual clutter management
     if (imageData.visualComplexity > 70) {
       recommendations.push({
-        title: 'Reduce Perceptual Complexity',
-        description: 'High visual complexity increases extraneous cognitive load. Simplify visual elements to enhance working memory capacity.',
+        title: 'Declutter Your Space',
+        description: 'Lots of visual stuff can be distracting. Try clearing some items to help your brain focus.',
         type: 'improvement' as const
       });
     } else if (imageData.visualComplexity < 20 && creativity < 50) {
       recommendations.push({
-        title: 'Add Visual Interest for Creativity',
-        description: 'Low environmental complexity may limit divergent thinking. Consider adding moderate visual stimulation.',
+        title: 'Add Some Visual Interest',
+        description: 'The space might feel a bit plain. Consider adding some art, plants, or colorful items for inspiration.',
         type: 'info' as const
       });
     }
 
-    // Optimal condition confirmations
+    // Positive confirmations
     if (focus >= 75) {
       recommendations.push({
-        title: 'Optimal Cognitive Environment',
-        description: 'Lighting conditions support sustained attention and minimal attentional fatigue.',
+        title: 'Perfect for Getting Things Done',
+        description: 'This space has great focus vibes - ideal for tackling important tasks.',
         type: 'success' as const
       });
     }
 
     if (energy >= 75 && imageData.colorTemperature >= 5000 && brightnessRatio >= 0.5) {
       recommendations.push({
-        title: 'Excellent Circadian Activation',
-        description: 'Cool CCT and adequate illuminance optimize daytime cortisol rhythm and alertness.',
+        title: 'Great Energy Boost',
+        description: 'The bright, cool lighting helps keep you alert and energized throughout the day.',
         type: 'success' as const
       });
     }
 
     if (relaxation >= 75) {
       recommendations.push({
-        title: 'Ideal Restorative Environment',
-        description: 'Warm, dim lighting activates parasympathetic nervous system for optimal stress recovery.',
+        title: 'Perfect Chill Zone',
+        description: 'The soft, warm lighting creates an ideal atmosphere for unwinding and relaxing.',
         type: 'success' as const
       });
     }
@@ -454,38 +454,38 @@ export class MoodAnalyzer {
   private getBestUseCases(energy: number, focus: number, creativity: number, relaxation: number): string[] {
     const useCases = [];
 
-    // Research-based activity recommendations
+    // Simple activity recommendations
     if (focus >= 75) {
-      useCases.push('Analytical work', 'Reading comprehension', 'Data analysis');
+      useCases.push('Deep work', 'Reading', 'Studying');
     }
     if (focus >= 70 && energy >= 60) {
-      useCases.push('Detailed task work', 'Technical writing', 'Computer programming');
+      useCases.push('Writing', 'Computer work', 'Detailed tasks');
     }
     if (creativity >= 75) {
-      useCases.push('Ideation sessions', 'Design thinking', 'Artistic creation');
+      useCases.push('Art projects', 'Creative writing', 'Design work');
     }
     if (creativity >= 70 && energy >= 60) {
-      useCases.push('Collaborative brainstorming', 'Innovation workshops');
+      useCases.push('Brainstorming', 'Creative meetings');
     }
     if (relaxation >= 75) {
-      useCases.push('Stress recovery', 'Meditation practice', 'Mindfulness exercises');
+      useCases.push('Unwinding', 'Meditation', 'Chill time');
     }
     if (relaxation >= 70 && focus >= 50) {
-      useCases.push('Reflective thinking', 'Planning sessions');
+      useCases.push('Planning', 'Thinking time');
     }
     if (energy >= 75 && focus >= 60) {
-      useCases.push('Team meetings', 'Presentations', 'Active learning');
+      useCases.push('Meetings', 'Presentations', 'Active work');
     }
     if (energy >= 70 && creativity >= 70) {
-      useCases.push('Social interaction', 'Group discussions', 'Networking');
+      useCases.push('Social activities', 'Group chats');
     }
 
     // Default for balanced environments
     if (useCases.length === 0) {
       if (focus >= 50 && energy >= 50) {
-        useCases.push('General office work', 'Administrative tasks');
+        useCases.push('General work', 'Daily tasks');
       } else {
-        useCases.push('Casual workspace', 'Light activities');
+        useCases.push('Casual hanging out', 'Light activities');
       }
     }
 
