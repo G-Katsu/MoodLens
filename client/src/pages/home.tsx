@@ -52,7 +52,7 @@ export default function Home() {
               </div>
               <div>
                 <h1 className="text-xl font-semibold text-slate-900">Room Mood Analyzer</h1>
-                <p className="text-sm text-slate-600">Fun Room Vibes Checker - For Entertainment Only</p>
+                <p className="text-sm text-slate-600">Analyze your space's mood and vibes</p>
               </div>
             </div>
           </div>
@@ -82,18 +82,7 @@ export default function Home() {
         <div className="max-w-4xl mx-auto px-4 py-8">
           <div className="flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0">
             <div className="text-center md:text-left">
-              <p className="text-slate-600 text-sm">Just for fun - results are for entertainment only</p>
-              <p className="text-slate-500 text-xs mt-1">Everything stays on your device, nothing saved anywhere</p>
-            </div>
-            <div className="flex items-center space-x-6 text-sm text-slate-600">
-              <span className="flex items-center space-x-2">
-                <Eye className="w-4 h-4 text-green-600" />
-                <span>Your photos stay private</span>
-              </span>
-              <span className="flex items-center space-x-2">
-                <Lock className="w-4 h-4 text-green-600" />
-                <span>No tracking</span>
-              </span>
+              <p className="text-slate-600 text-sm">Results are for reference only</p>
             </div>
           </div>
         </div>

@@ -125,13 +125,14 @@ The application prioritizes user privacy by performing all analysis locally, req
 
 ## Recent Changes (January 2025)
 
-### Entertainment-Focused Language Update
+### User-Friendly Language Update
 - **Simplified Language**: Removed technical jargon (CCT, lux, luminance) and replaced with everyday language
 - **User-Friendly Descriptions**: 
   - Energy: "Bright, cool lighting makes this space feel energizing" instead of technical terminology
   - Focus: "Great lighting and clean space make it easy to concentrate" instead of cognitive load theory
   - Creativity: "Lots of visual interest and warm lighting create an inspiring atmosphere" instead of divergent thinking research
   - Relaxation: "Perfect chill vibes with soft, warm lighting" instead of stress physiology terms
-- **Entertainment Disclaimers**: Added "For Entertainment Only" messaging throughout the app
+- **Neutral Disclaimers**: Simple "Results are for reference only" messaging without over-emphasizing entertainment
 - **Casual Recommendations**: Simplified suggestions like "Add More Light" and "Declutter Your Space"
-- **Fun Factor Names**: Changed psychological factors to casual terms like "Sleep Rhythm", "Wake Up Vibes", "Brain Overload", "Chill Mode"
+- **Accessible Factor Names**: Changed psychological factors to casual terms like "Sleep Rhythm", "Wake Up Vibes", "Brain Overload", "Chill Mode"
+- **Clean Interface**: Removed privacy/tracking statements to focus on core functionality
