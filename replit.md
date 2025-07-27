@@ -122,3 +122,15 @@ All image analysis is performed client-side using:
 5. **Component Architecture**: Modular, reusable components with clear separation of concerns
 
 The application prioritizes user privacy by performing all analysis locally, requires no internet connection for core functionality, and provides immediate results without data transmission. Users can upload images from their device gallery or take new photos for analysis.
+
+## Recent Changes (January 2025)
+
+### Professional Psychology Alignment
+- **Updated Analysis Algorithms**: All mood calculation algorithms now align with published environmental psychology research
+- **Research-Based Scoring**: 
+  - Energy calculations based on circadian stimulus research (optimal 500+ lux, 5000-6500K CCT)
+  - Focus algorithms use cognitive load theory (optimal 3000K + 750 lux for lowest mental workload)
+  - Creativity scoring incorporates divergent thinking research (moderate visual complexity 40-70% optimal)
+  - Relaxation measures based on stress physiology (warm CCT <3000K, dim lighting optimal)
+- **Professional Terminology**: Updated descriptions to use proper psychological and photometric terminology (CCT, luminance, cognitive load, circadian regulation)
+- **Evidence-Based Recommendations**: All suggestions now reference specific research findings and optimal ranges from environmental psychology studies
