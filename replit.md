@@ -136,3 +136,10 @@ The application prioritizes user privacy by performing all analysis locally, req
 - **Casual Recommendations**: Simplified suggestions like "Add More Light" and "Declutter Your Space"
 - **Accessible Factor Names**: Changed psychological factors to casual terms like "Sleep Rhythm", "Wake Up Vibes", "Brain Overload", "Chill Mode"
 - **Clean Interface**: Removed privacy/tracking statements to focus on core functionality
+
+### Image Cropping and Advertisement Integration
+- **Full Image Display**: Users can now see their full photo before analysis instead of auto-fitted preview
+- **Crop Selection**: Added interactive square crop tool for selecting specific room areas to analyze
+- **Drag and Resize**: Users can drag the crop area around and resize it from the corner handle
+- **Advertisement Spaces**: Added placeholder ad spaces throughout the app (top banner, within crop component, bottom banner)
+- **File Validation**: Confirmed 10MB limit for JPG, PNG, WebP files is correctly implemented

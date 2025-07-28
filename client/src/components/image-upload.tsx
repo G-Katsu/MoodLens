@@ -168,12 +168,7 @@ export default function ImageUpload({ onImageSelect, isAnalyzing }: ImageUploadP
             )}
           </div>
           
-          <div className="text-sm text-slate-600 bg-slate-100 px-4 py-2 rounded-lg">
-            <span className="flex items-center space-x-2">
-              <Lock className="w-4 h-4 text-green-600" />
-              <span>100% local processing</span>
-            </span>
-          </div>
+
         </div>
       </CardContent>
     </Card>
