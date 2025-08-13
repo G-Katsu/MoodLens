@@ -124,12 +124,20 @@ export default function ImageCrop({ imageUrl, onCropComplete, onBack, isAnalyzin
     // Calculate the actual image coordinates
     const imageRect = img.getBoundingClientRect();
     const containerRect = container.getBoundingClientRect();
+
+    // This is the offset of the image inside the container due to 'object-contain'
+    const offsetX = imageRect.left - containerRect.left;
+    const offsetY = imageRect.top - containerRect.top;
     
     const scaleX = img.naturalWidth / imageRect.width;
     const scaleY = img.naturalHeight / imageRect.height;
     
-    const cropX = (cropArea.x) * scaleX;
-    const cropY = (cropArea.y) * scaleY;
+    // Adjust crop area coordinates to be relative to the image, not the container
+    const relativeCropX = cropArea.x - offsetX;
+    const relativeCropY = cropArea.y - offsetY;
+
+    const cropX = relativeCropX * scaleX;
+    const cropY = relativeCropY * scaleY;
     const cropWidth = cropArea.width * scaleX;
     const cropHeight = cropArea.height * scaleY;
 
